@@ -86,7 +86,7 @@
         "valibot": "1.6.0",
       },
       "devDependencies": {
-        "fast-check": "4.11.0",
+        "fast-check": "5.0.0",
       },
     },
     "packages/history": {
@@ -132,7 +132,7 @@
       "name": "@citymap/world",
       "version": "0.0.0",
       "devDependencies": {
-        "fast-check": "4.11.0",
+        "fast-check": "5.0.0",
       },
     },
   },
@@ -629,7 +629,7 @@
 
     "fake-indexeddb": ["fake-indexeddb@6.2.9", "", {}, "sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg=="],
 
-    "fast-check": ["fast-check@4.11.0", "", { "dependencies": { "pure-rand": "^8.0.0" } }, "sha512-V4Uc238rhQOdQlc+Gz7JG6SGBtrWnWL8d/6RyiBeCMcNKMhF6DZ0KkAVHJSyNV5r4lA0PmIpZ6iRpTVoz4qjoA=="],
+    "fast-check": ["fast-check@5.0.0", "", { "dependencies": { "pure-rand": "^8.0.0" } }, "sha512-n1fW0ywNtHeH4A7rUkDSooxnefNGPLq0zXfg85njjkPcVwY7O4xc8fZcawxRs6sseIbyaP9XZyD+iIF4tz1K4Q=="],
 
     "fbx2gltf": ["fbx2gltf@0.9.7-p1", "", { "dependencies": { "rimraf": "^2.6.2" } }, "sha512-8S5rtp8fWCFjyHEQDTtrtXZOgvlzqkx3P1QsCptzvt9Ev3oRxRIaZ1XcXAQnfLoy1w3l/H8qhHdzDqZmVyhd9w=="],
 
