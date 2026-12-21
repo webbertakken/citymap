@@ -20,7 +20,7 @@ describe("fnv1a", () => {
     const encoder = new TextEncoder();
     const reference = (key: string) =>
       [...encoder.encode(key)].reduce((h, byte) => Math.imul(h ^ byte, 0x01000193) >>> 0, 0x811c9dc5);
-    fc.assert(fc.property(fc.string({ unit: "binary" }), (key) => fnv1a(key) === reference(key)));
+    void fc.assert(fc.property(fc.string({ unit: "binary" }), (key) => fnv1a(key) === reference(key)));
   });
 });
 
@@ -32,7 +32,7 @@ describe("seedOf", () => {
 
 describe("unitMille", () => {
   it("stays in [0, 1000)", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(fc.string(), (key) => {
         const value = unitMille(key);
         return Number.isInteger(value) && value >= 0 && value < 1000;
@@ -53,7 +53,7 @@ describe("compareKeys", () => {
 
   it("agrees with byte-wise comparison of UTF-8", () => {
     const encoder = new TextEncoder();
-    fc.assert(
+    void fc.assert(
       fc.property(fc.string({ unit: "grapheme" }), fc.string({ unit: "grapheme" }), (a, b) => {
         const bytes = Math.sign(Buffer.compare(encoder.encode(a), encoder.encode(b)));
         return Math.sign(compareKeys(a, b)) === bytes;

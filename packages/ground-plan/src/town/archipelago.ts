@@ -82,12 +82,16 @@ function canals(
 ) {
   const share = first || !fair ? { land2: area2(poly.p), demand: demandOf(items) } : fair;
   const decision = decide(ctx, items, poly, massMille, first, key, { share, water: "canal" });
-  if (!decision) return place(ctx, poly, items[0]!, district);
+  if (!decision) {
+    place(ctx, poly, items[0]!, district);
+    return;
+  }
   const { rec: r, left, right } = decision;
   const lender = lent(decision, key);
   if (lender) {
     const [part, sub] = lender;
-    return canals(ctx, part, poly, massOf(part), false, sub, district, share);
+    canals(ctx, part, poly, massOf(part), false, sub, district, share);
+    return;
   }
   const width = first ? RIVER : CANAL;
   waterway(ctx, poly, r, width, ctx.canals);

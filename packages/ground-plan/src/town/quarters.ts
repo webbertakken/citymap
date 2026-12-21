@@ -115,12 +115,16 @@ function frameSplit(ctx: Ctx, items: Item[], poly: Poly, key: string, district: 
   const [b0, b1] = extent(poly.p, perp(frame));
   const forced = a1 - a0 >= b1 - b0 ? frame : perp(frame);
   const decision = decide(ctx, items, poly, massOf(items), false, key, { forced, fixed: "street", share });
-  if (!decision) return place(ctx, poly, items[0]!, district);
+  if (!decision) {
+    place(ctx, poly, items[0]!, district);
+    return;
+  }
   const { rec: r, left, right } = decision;
   const lender = lent(decision, key);
   if (lender) {
     const [part, sub] = lender;
-    return frameSplit(ctx, part, poly, sub, district, frame, share);
+    frameSplit(ctx, part, poly, sub, district, frame, share);
+    return;
   }
   road(ctx, chord(poly.p, r.n, r.c), "street");
   frameSplit(ctx, left, clip(poly, r.n, r.c, ROAD_WIDTH.street), `${key}>L`, district, frame, share);

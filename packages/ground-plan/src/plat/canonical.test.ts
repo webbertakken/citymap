@@ -23,7 +23,7 @@ describe("canonicalJson", () => {
   });
 
   it("is independent of key insertion order", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(fc.dictionary(fc.string(), fc.integer()), (record) => {
         const reversed = Object.fromEntries(Object.entries(record).toReversed());
         return canonicalJson(record) === canonicalJson(reversed);

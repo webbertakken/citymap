@@ -50,7 +50,7 @@ describe("normalise", () => {
 
   it("keeps the length within rounding for large coordinates", () => {
     const coord = fc.integer({ min: -(2 ** 22), max: 2 ** 22 });
-    fc.assert(
+    void fc.assert(
       fc.property(coord, coord, (x, y) => {
         fc.pre(x !== 0 || y !== 0);
         const [nx, ny] = normalise(x, y);

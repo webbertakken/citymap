@@ -148,7 +148,10 @@ const drawn = (page: Page) =>
 
 /** Opens a folder: the button beside the search box, or More's "Open {name} again". */
 async function openFolder(page: Page, again?: string) {
-  if (again === undefined) return page.getByRole("button", { name: PICK }).click();
+  if (again === undefined) {
+    await page.getByRole("button", { name: PICK }).click();
+    return;
+  }
   await page.getByRole("button", { name: "More" }).click();
   await page.getByRole("button", { name: again }).click();
 }

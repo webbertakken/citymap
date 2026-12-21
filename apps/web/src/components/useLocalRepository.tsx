@@ -201,7 +201,10 @@ export function useLocalRepository({
   const changed = (event: ChangeEvent<HTMLInputElement>) => {
     const files = [...(event.target.files ?? [])];
     event.target.value = "";
-    if (files.length === 0) return cancelled();
+    if (files.length === 0) {
+      cancelled();
+      return;
+    }
     log.info("viewer/local-listed", { entries: files.length });
     void open(listedFolder(files), null);
   };

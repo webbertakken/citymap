@@ -80,7 +80,10 @@ const recorded = (ctx: Ctx, path: string) =>
 /** Lays out a folder on its land, replaying its last layout when nothing about it changed. */
 export function partition(ctx: Ctx, node: TreeNode, poly: Poly, district: string) {
   const cache = ctx.cache;
-  if (!cache || node === ctx.root) return layFolder(ctx, node, poly, district);
+  if (!cache || node === ctx.root) {
+    layFolder(ctx, node, poly, district);
+    return;
+  }
   const key = `${node.digest}|${node.name}|${node.depth}|${district}|${poly.p.map((q) => `${q.x},${q.y}`).join(";")}|${poly.w.join(",")}`;
   const hit = cache.entries.get(node.path);
   if (hit && hit.key === key && recorded(ctx, node.path)) {
