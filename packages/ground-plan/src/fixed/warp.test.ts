@@ -29,7 +29,7 @@ describe("noise", () => {
 
   it("stays within the lattice range and is continuous", () => {
     const coord = fc.integer({ min: -(2 ** 20), max: 2 ** 20 });
-    fc.assert(
+    void fc.assert(
       fc.property(coord, coord, (x, y) => {
         const a = noise(3, x, y, 1280);
         const b = noise(3, x + 1, y, 1280);
@@ -46,7 +46,7 @@ describe("warper", () => {
       [100, 4000],
     ]);
     const coord = fc.integer({ min: -(2 ** 20), max: 2 ** 20 });
-    fc.assert(
+    void fc.assert(
       fc.property(coord, coord, (x, y) => {
         const q = warp({ x, y });
         return Math.abs(q.x - x) <= 133 && Math.abs(q.y - y) <= 133;

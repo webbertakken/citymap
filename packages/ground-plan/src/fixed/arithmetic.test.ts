@@ -16,7 +16,7 @@ describe("floorDiv", () => {
   });
 
   it("matches the bigint reference", () => {
-    fc.assert(fc.property(safe, positive, (a, b) => floorDiv(a, b) === Number(bigFloor(big(a), big(b)))));
+    void fc.assert(fc.property(safe, positive, (a, b) => floorDiv(a, b) === Number(bigFloor(big(a), big(b)))));
   });
 
   it("never returns minus zero", () => {
@@ -39,7 +39,7 @@ describe("roundDiv", () => {
   });
 
   it("matches the bigint reference", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(safe, positive, (a, b) => roundDiv(a, b) === Number(bigFloor(2n * big(a) + big(b), 2n * big(b)))),
     );
   });
@@ -64,7 +64,7 @@ describe("mulDiv", () => {
     const wide = fc.integer({ min: -(2 ** 34), max: 2 ** 34 });
     // |a × b| < 2^68 and c ≥ 2^16 keep every result inside the safe range.
     const divisor = fc.integer({ min: 2 ** 16, max: 2 ** 34 });
-    fc.assert(
+    void fc.assert(
       fc.property(wide, wide, divisor, (a, b, c) => {
         const product = big(a) * big(b);
         return (
@@ -94,7 +94,7 @@ describe("isqrt", () => {
   });
 
   it("brackets every input", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(fc.integer({ min: 0, max: Number.MAX_SAFE_INTEGER }), (n) => {
         const r = big(isqrt(n));
         return r * r <= big(n) && (r + 1n) * (r + 1n) > big(n);

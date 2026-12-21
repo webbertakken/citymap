@@ -81,7 +81,7 @@ describe("clip", () => {
   });
 
   it("conserves area across both sides within rounding", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(fc.integer({ min: 0, max: 4095 }), fc.integer({ min: -600, max: 600 }), (a, offset) => {
         const poly = square(1000);
         const n = dir(a);

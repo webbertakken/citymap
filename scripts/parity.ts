@@ -43,7 +43,7 @@ function run(command: string[], cwd = root): { code: number; stdout: string; std
   const started = performance.now();
   const done = Bun.spawnSync(command, { cwd, stdout: "pipe", stderr: "pipe" });
   return {
-    code: done.exitCode,
+    code: done.exitCode ?? 1,
     stdout: done.stdout.toString(),
     stderr: done.stderr.toString(),
     ms: performance.now() - started,

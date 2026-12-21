@@ -32,7 +32,7 @@ describe("delaunay", () => {
   });
 
   it("leaves no point inside any triangle's circumcircle, every triangle anticlockwise", () => {
-    fc.assert(
+    void fc.assert(
       fc.property(
         fc.uniqueArray(fc.tuple(fc.integer({ min: -2000, max: 2000 }), fc.integer({ min: -2000, max: 2000 })), {
           minLength: 3,

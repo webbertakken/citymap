@@ -117,7 +117,7 @@ describe("cityWalls: moving", () => {
         const dz = Math.max(a!.z - p.z, 0, p.z - c!.z);
         return Math.hypot(dx, dz) < r - 1e-3;
       });
-    fc.assert(
+    void fc.assert(
       fc.property(
         fc.array(fc.tuple(fc.double({ min: -3, max: 3, noNaN: true }), fc.double({ min: -3, max: 3, noNaN: true })), {
           maxLength: 60,

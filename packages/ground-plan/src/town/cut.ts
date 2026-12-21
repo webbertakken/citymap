@@ -283,14 +283,18 @@ export function split(
   // A folder's top cut sets the share every cut below it is measured against.
   const share = first || !fair ? { land2: area2(poly.p), demand: demandOf(items) } : fair;
   const decision = decide(ctx, items, poly, massMille, first, key, { share });
-  if (!decision) return place(ctx, poly, items[0]!, district);
+  if (!decision) {
+    place(ctx, poly, items[0]!, district);
+    return;
+  }
   if (pinwheel(ctx, decision, poly, key, district, share)) return;
   const { rec: r, left, right } = decision;
   const major = isMajor(r.cls);
   const lender = lent(decision, key);
   if (lender) {
     const [part, sub] = lender;
-    return split(ctx, part, poly, massOf(part), false, sub, major ? seedKey(sub) : district, share);
+    split(ctx, part, poly, massOf(part), false, sub, major ? seedKey(sub) : district, share);
+    return;
   }
   const drawn = carriageway(r);
   road(ctx, chord(poly.p, r.n, r.c), drawn.cls, drawn.width);
