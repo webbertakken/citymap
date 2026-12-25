@@ -186,7 +186,7 @@ jobs:
         run: bun run cert
 
       - name: Install Chromium
-        run: bunx playwright install --with-deps chromium
+        run: bunx --no-install playwright install --with-deps chromium
         working-directory: apps/web
 
       - name: Build and run the suite

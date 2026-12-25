@@ -100,3 +100,7 @@ hour on the TypeScript engine (linux), and a fold service needs it in a minute o
 - Repository content is untrusted: paths are treated as data, never as code or as shell input, and the engine bounds its
   work by the size of the tree.
 - Everything served runs over HTTPS; local servers listen on loopback only and ask for no credentials.
+- A package comes in by an install that somebody asked for, and none younger than three days (`minimumReleaseAge` in
+  `bunfig.toml`). Bun would run a script that imports a missing one with the newest that npm has under that name; with
+  `auto = "disable"` the script fails instead. Our own scope is asked of an address that cannot answer, never of npm,
+  and `bunx` runs the installed program or none (`--no-install`). `scripts/packages/unasked.test.ts` holds this.
