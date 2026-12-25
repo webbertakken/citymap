@@ -3,3 +3,12 @@
 # `minimumReleaseAgeExcludes` then names its exact version, `name@1.2.3`, never a name alone.
 [install]
 minimumReleaseAge = 259200
+
+# A script that imports a package nobody installed is an error. Bun would fetch and run the newest one npm has under
+# that name (docs/specs/003-system-architecture/architecture.md, "Boundaries and trust").
+auto = "disable"
+
+# Our own packages are workspaces and never come from npm, where anybody may take the name: one that is no workspace
+# is asked of an address where nothing can answer.
+[install.scopes]
+"@citymap" = "https://not-on-npm.invalid"

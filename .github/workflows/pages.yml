@@ -54,7 +54,7 @@ jobs:
 
       # The site lives under /citymap on webbertakken.github.io.
       - name: Build the export
-        run: bunx --bun next build
+        run: bunx --no-install --bun next build
         working-directory: apps/web
         env:
           CITYMAP_BASE_PATH: /citymap
