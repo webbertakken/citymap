@@ -18,6 +18,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { log } from "../../log";
+import { litAsAuthored } from "./light";
 
 /** One model file: where it is under the site, how long (or tall) it stands in metres, and the turn to face +x. */
 export interface ModelFile {
@@ -127,6 +128,7 @@ function asAuthored(scene: Object3D) {
     for (const m of materials) {
       // glTF gives standard materials, or basic ones for unlit models.
       if (!(m instanceof MeshStandardMaterial || m instanceof MeshBasicMaterial)) continue;
+      if (m instanceof MeshStandardMaterial) litAsAuthored(m);
       if (m.map) {
         m.map.colorSpace = NoColorSpace;
         m.map.needsUpdate = true;

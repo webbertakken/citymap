@@ -258,6 +258,8 @@ The showpiece: a bicycle that rides like one, and stays fun on a keyboard.
   (CC0), Duhgless' PSX bikes (CC0), and ArcheoteryxFr's AS350 B2 helicopter from Sketchfab (CC BY 4.0). Mixamo's terms
   forbid freely distributing its files, so it is not used.
 - Each model is built from its source by a script, reproducibly, and credited beside the models.
+- A model shows the colours of its files: the walk's sky light lights its surfaces and is not mirrored in them, so skin,
+  dark cloth and glass keep their shade.
 
 ## Phones and accessibility
 

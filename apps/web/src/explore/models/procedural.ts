@@ -19,6 +19,7 @@ import {
   Vector3,
   type BufferGeometry,
 } from "three";
+import { litAsAuthored } from "./light";
 
 /** The colours a model is painted in, from a theme: ink for tyres and frames, paint per vehicle, skin, glass. */
 export interface Palette {
@@ -68,6 +69,7 @@ const material = (colour: string, rough = 0.8) => {
       metalness: 0,
       flatShading: true,
     });
+    litAsAuthored(m);
     materials.set(key, m);
   }
   return m;
