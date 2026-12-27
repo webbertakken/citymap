@@ -241,7 +241,7 @@ fn is_test_file(file: &str) -> bool {
     };
     let tail = tail
         .strip_suffix(['c', 'm'])
-        .map_or_else(|| [tail, tail], |shorter| [tail, shorter]);
+        .map_or([tail, tail], |shorter| [tail, shorter]);
     tail.iter().any(|t| t.ends_with(".test.") || t.ends_with(".spec."))
 }
 
