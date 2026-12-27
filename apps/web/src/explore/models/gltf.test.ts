@@ -31,6 +31,7 @@ import {
   type GltfFile,
   type ModelFile,
 } from "./gltf";
+import { mirrorNoLight } from "./light";
 
 /** A stand-in file: one box of the given size (x, y, z), textured, lit, with a clip that moves it. */
 function fileOf(size: readonly [number, number, number]): GltfFile {
@@ -124,6 +125,14 @@ describe("loadGltfModels", () => {
     if (!(box instanceof Mesh) || !(box.material instanceof MeshStandardMaterial)) throw new Error("no box");
     expect(box.material.map?.colorSpace).toBe(NoColorSpace);
     expect(box.material.color.r).toBeCloseTo(new Color().setRGB(0.2, 0.2, 0.2).convertLinearToSRGB().r, 6);
+  });
+
+  it("lights every lit material of a file as authored", async () => {
+    const file = fileOf([1, 1, 1]);
+    await loadModel("", GLTF_MODELS.car, async () => file);
+    const box = file.scene.getObjectByName("box");
+    if (!(box instanceof Mesh) || !(box.material instanceof MeshStandardMaterial)) throw new Error("no box");
+    expect(box.material).toHaveProperty("onBeforeCompile", mirrorNoLight);
   });
 });
 

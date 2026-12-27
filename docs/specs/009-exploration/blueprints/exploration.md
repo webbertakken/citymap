@@ -633,6 +633,10 @@ Lean `φ` and steer `δ` positive to the left, turns anticlockwise; metres, seco
   so whatever lies behind glass is drawn before it; glass writes no depth (three's `GLTFLoader` for BLEND), so it never
   hides what lies behind it and never fights the hull (it is cut from it, not laid on it). Logged once a file:
   `explore/model-glass url meshes`.
+- Light (`models/light.ts`): `litAsAuthored` gives every `MeshStandardMaterial` of a model, from a file (`loadModel`) or
+  from primitives, one `onBeforeCompile`, `mirrorNoLight`: before `lights_fragment_maps` it sets `radiance` and
+  `clearcoatRadiance` to 0 (under `RE_IndirectSpecular`), so the hemisphere light colours a surface and is not mirrored
+  in it; an environment map would still mirror. A test holds three.js's shader chunks to the lines this relies on.
 
 ## The crosshair
 

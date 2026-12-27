@@ -1,6 +1,7 @@
 import { THEMES } from "@citymap/themes";
 import { Box3, LinearSRGBColorSpace, Mesh, MeshStandardMaterial, Vector3, type Group, type Object3D } from "three";
 import { describe, expect, it } from "vitest";
+import { mirrorNoLight } from "./light";
 import { bicycle, car, figure, helicopter, motorbike, paletteOf } from "./procedural";
 
 const p = paletteOf(THEMES["paper-atlas"]);
@@ -65,6 +66,16 @@ describe("procedural models", () => {
     );
     expect(paint?.flatShading).toBe(true);
     expect(materials.size).toBeLessThan(10);
+  });
+
+  it("light every material as authored", () => {
+    const materials: MeshStandardMaterial[] = [];
+    for (const model of Object.values(all))
+      model.traverse((node) => {
+        if (node instanceof Mesh && node.material instanceof MeshStandardMaterial) materials.push(node.material);
+      });
+    expect(materials.length).toBeGreaterThan(0);
+    expect(materials.filter((m) => m.onBeforeCompile !== mirrorNoLight)).toEqual([]);
   });
 });
 
