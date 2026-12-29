@@ -18,7 +18,7 @@
     "@citymap/themes": "workspace:*",
     "@citymap/world": "workspace:*",
     "@dimforge/rapier3d-compat": "0.21.0",
-    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/inter": "6.0.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "ignore": "7.0.18",
